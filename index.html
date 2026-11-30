@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 BODY PROBLEM // OFFICIAL PRODUCTION ARCHIVE</title>
+
+  <!-- Google Fonts: Geometric Sci-Fi Display, Clean Sans, Technical Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Michroma&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (Zero build steps required for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F7F5',
+            paper: '#FFFFFF',
+            hairline: '#E2E2DC',
+            obsidian: '#0E1015',
+            slateInk: '#555A64',
+            crimson: '#D91E2A',
+            amberSolar: '#D97706',
+            sciBlue: '#1D4ED8',
+          },
+          fontFamily: {
+            display: ['Michroma', 'Space Grotesk', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Strict Light-Mode Architectural Sci-Fi & Theatrical Press-Kit Styling */
+    :root {
+      --bg-alabaster: #F7F7F5;
+      --surface-white: #FFFFFF;
+      --border-hairline: #E2E2DC;
+      --ink-obsidian: #0E1015;
+      --ink-slate: #555A64;
+      --accent-crimson: #D91E2A;
+      --accent-amber: #D97706;
+      --accent-blue: #1D4ED8;
+    }
+
+    body {
+      background-color: var(--bg-alabaster);
+      color: var(--ink-obsidian);
+      font-family: 'Inter', sans-serif;
+      background-image:
+        linear-gradient(to right, rgba(14, 16, 21, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 16, 21, 0.032) 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow-x: hidden;
+    }
+
+    /* Architectural Card */
+    .tech-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tech-card:hover {
+      border-color: #BDBDB5;
+      box-shadow: 0 10px 28px -14px rgba(14, 16, 21, 0.1);
+    }
+
+    /* Gallery-Mounted Studio Poster Frame */
+    .studio-poster-frame {
+      background: #FFFFFF;
+      border: 1px solid #DCDCD6;
+      padding: 12px;
+      box-shadow:
+        0 24px 48px -16px rgba(14, 16, 21, 0.18),
+        0 4px 12px -4px rgba(14, 16, 21, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .studio-poster-frame:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 30px 56px -16px rgba(14, 16, 21, 0.22),
+        0 6px 16px -4px rgba(14, 16, 21, 0.08);
+    }
+
+    /* Resilient Media Frame */
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #F2F2EE;
+      border: 1px solid var(--border-hairline);
+    }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .media-frame.is-zoomable {
+      cursor: zoom-in;
+    }
+    .media-frame.is-zoomable:hover img {
+      transform: scale(1.03);
+    }
+    .media-frame .fallback-plate {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F7F7F5;
+    }
+
+    /* Spoiler Shield Blur & Lock */
+    .spoiler-locked .spoiler-content {
+      filter: blur(9px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+    .spoiler-overlay {
+      display: none;
+    }
+    .spoiler-locked .spoiler-overlay {
+      display: flex;
+    }
+
+    /* Subtle Glitch Animation for Countdown Easter Egg */
+    @keyframes subtleGlitch {
+      0% { transform: translate(0, 0); opacity: 1; }
+      20% { transform: translate(-2px, 1px); opacity: 0.9; }
+      40% { transform: translate(2px, -1px); opacity: 1; }
+      60% { transform: translate(-1px, -1px); opacity: 0.85; }
+      80% { transform: translate(1px, 2px); opacity: 1; }
+      100% { transform: translate(0, 0); opacity: 1; }
+    }
+    .glitch-active {
+      animation: subtleGlitch 0.18s linear 3;
+    }
+
+    /* Custom Minimal Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #E2E2DC;
+      height: 3px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: #0E1015;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px #0E1015;
+    }
+
+    /* Active Filter Button */
+    .filter-btn.active,
+    .preset-btn.active {
+      background-color: #0E1015;
+      color: #FFFFFF;
+      border-color: #0E1015;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F7F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8C8C2;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0E1015;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-obsidian selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY MINIMALIST PRODUCTION HEADER                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-alabaster/92 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-7 h-7 border border-obsidian flex items-center justify-center bg-white rounded-sm">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="9" r="2.2" fill="#0E1015" stroke="none"/>
+              <circle cx="16.5" cy="8.5" r="1.8" fill="#D91E2A" stroke="none"/>
+              <circle cx="12.5" cy="16.5" r="2" fill="#D97706" stroke="none"/>
+              <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-25 12 12)" stroke="#0E1015" stroke-opacity="0.35"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-[11px] sm:text-xs tracking-[0.22em] text-obsidian uppercase font-semibold leading-none">
+              3 BODY PROBLEM
+            </span>
+            <span class="font-mono text-[9px] tracking-[0.2em] text-slateInk uppercase mt-1">
+              // PRESS-KIT &amp; ARCHIVE
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.14em] text-slateInk">
+          <a href="#simulation" class="hover:text-obsidian transition-colors py-1">Simulation</a>
+          <a href="#gallery" class="hover:text-obsidian transition-colors py-1">Stills</a>
+          <a href="#concepts" class="hover:text-obsidian transition-colors py-1">Tech &amp; Lore</a>
+          <a href="#timeline" class="hover:text-obsidian transition-colors py-1">Chronology</a>
+          <a href="#factions" class="hover:text-obsidian transition-colors py-1">Personnel</a>
+          <a href="#red-coast" class="hover:text-crimson transition-colors py-1">Red Coast</a>
+        </nav>
+
+        <!-- Right Controls: Live Countdown + Spoiler Shield -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Clickable Retinal Countdown Easter Egg -->
+          <button
+            id="countdownBtn"
+            title="Retinal Countdown Anomaly — Click to Inspect"
+            class="group flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-crimson/35 hover:border-crimson rounded-sm transition-colors cursor-pointer"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
+            <span id="countdownDisplay" class="font-mono text-[11px] sm:text-xs font-semibold text-crimson tracking-wider tabular-nums">
+              1184:32:14
+            </span>
+          </button>
+
+          <!-- Global Spoiler Shield Toggle -->
+          <button
+            id="spoilerToggleBtn"
+            role="switch"
+            aria-checked="true"
+            class="flex items-center gap-2 px-2.5 py-1.5 bg-white border border-hairline hover:border-obsidian rounded-sm transition-colors cursor-pointer"
+            title="Toggle Spoiler Protection for Books 2 & 3"
+          >
+            <span id="spoilerDot" class="w-2 h-2 rounded-full bg-sciBlue"></span>
+            <span id="spoilerLabel" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider font-medium text-obsidian whitespace-nowrap">
+              B1 / S1 SAFE
+            </span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" class="lg:hidden p-2 border border-hairline bg-white rounded-sm text-obsidian" aria-label="Toggle Menu">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileNav" class="hidden lg:hidden pb-4 pt-2 border-t border-hairline">
+        <div class="flex flex-wrap gap-3 font-mono text-xs uppercase tracking-widest text-slateInk">
+          <a href="#simulation" class="mobile-link px-2 py-1 hover:text-obsidian">01. Simulation</a>
+          <a href="#gallery" class="mobile-link px-2 py-1 hover:text-obsidian">02. Stills</a>
+          <a href="#concepts" class="mobile-link px-2 py-1 hover:text-obsidian">03. Tech &amp; Lore</a>
+          <a href="#timeline" class="mobile-link px-2 py-1 hover:text-obsidian">04. Chronology</a>
+          <a href="#factions" class="mobile-link px-2 py-1 hover:text-obsidian">05. Personnel</a>
+          <a href="#red-coast" class="mobile-link px-2 py-1 hover:text-crimson">06. Red Coast</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-24">
+
+    <!-- ===================================================================== -->
+    <!-- 2. THEATRICAL PRESS-KIT HERO & OFFICIAL POSTER SHOWCASE               -->
+    <!-- ===================================================================== -->
+    <section class="space-y-8">
+      <!-- Top Production Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-slateInk">
+        <span class="text-obsidian font-semibold">PRODUCTION ARCHIVE // REF 3BP-01 // 4.22 LIGHT YEARS</span>
+        <span>ALPHA CENTAURI TRIPLE-STAR SYSTEM</span>
+        <span class="text-crimson font-semibold">CLASSIFICATION: PRESS-KIT DOSSIER</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] text-slateInk">
+            <span class="w-1.5 h-1.5 rounded-full bg-sciBlue"></span>
+            <span>REMEMBRANCE OF EARTH'S PAST // OFFICIAL UNIVERSE GUIDE</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.18] tracking-[0.12em] text-obsidian uppercase">
+            3 BODY PROBLEM
+          </h1>
+
+          <p class="text-base sm:text-lg text-slateInk leading-relaxed max-w-2xl">
+            A theatrical press-kit dossier and scientific universe archive chronicling humanity's first contact with Trisolaris—from the chaotic orbital mechanics of three suns to the chilling mathematics of Cosmic Sociology.
+          </p>
+
+          <!-- Production Spec Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="bg-white border border-hairline p-3.5 rounded-sm">
+              <div class="font-mono text-[9px] uppercase tracking-widest text-slateInk">DISTANCE</div>
+              <div class="font-mono text-sm font-bold text-obsidian mt-1">4.22 LY</div>
+            </div>
+            <div class="bg-white border border-hairline p-3.5 rounded-sm">
+              <div class="font-mono text-[9px] uppercase tracking-widest text-slateInk">FLEET TRANSIT</div>
+              <div class="font-mono text-sm font-bold text-obsidian mt-1">400 YRS</div>
+            </div>
+            <div class="bg-white border border-hairline p-3.5 rounded-sm">
+              <div class="font-mono text-[9px] uppercase tracking-widest text-slateInk">SOPHON LOCK</div>
+              <div class="font-mono text-sm font-bold text-crimson mt-1">ACTIVE</div>
+            </div>
+            <div class="bg-white border border-hairline p-3.5 rounded-sm">
+              <div class="font-mono text-[9px] uppercase tracking-widest text-slateInk">ERAS INDEXED</div>
+              <div class="font-mono text-sm font-bold text-sciBlue mt-1">07 ERAS</div>
+            </div>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#simulation" class="px-5 py-3 bg-obsidian text-white font-mono text-xs uppercase tracking-[0.16em] rounded-sm hover:bg-obsidian/85 transition-colors">
+              LAUNCH 3-BODY SIMULATOR
+            </a>
+            <a href="#gallery" class="px-5 py-3 bg-white border border-hairline hover:border-obsidian text-obsidian font-mono text-xs uppercase tracking-[0.16em] rounded-sm transition-colors">
+              EXPLORE STILLS ARCHIVE
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Gallery-Mounted 2:3 Official Key Art Poster -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="studio-poster-frame w-full max-w-[340px] rounded-sm">
+            <div id="heroPosterMount"></div>
+            <div class="flex items-center justify-between pt-3 px-1 font-mono text-[10px] uppercase tracking-widest text-slateInk">
+              <span>PLATE 01 // KEY ART (2:3)</span>
+              <span class="text-obsidian font-semibold">CLICK TO ZOOM ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. LIVE 2D 3-BODY ORBITAL PHYSICS SIMULATION                          -->
+    <!-- ===================================================================== -->
+    <section id="simulation" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slateInk mb-1">01 // ASTROPHYSICS SIMULATOR</p>
+          <h2 class="font-display text-xl sm:text-2xl tracking-[0.12em] uppercase text-obsidian">
+            GRAVITATIONAL N-BODY SOLVER
+          </h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-slateInk">
+          RUNGE-KUTTA 4TH ORDER (RK4) // REAL-TIME TELEMETRY
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Telemetry & Controls -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Telemetry Readout Panel -->
+          <div class="tech-card rounded-sm p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-hairline pb-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-slateInk">TRISOLARIS TELEMETRY</span>
+              <span class="font-mono text-[10px] text-slateInk tabular-nums" id="simTimeReadout">T+ 0000.00 CYCLES</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 bg-alabaster border border-hairline rounded-sm">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slateInk mb-1">CURRENT ERA</div>
+                <div id="eraStatusText" class="font-heading text-sm sm:text-base font-bold tracking-wide text-sciBlue">
+                  STABLE ERA
+                </div>
+              </div>
+              <div class="p-3 bg-alabaster border border-hairline rounded-sm">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slateInk mb-1">SURFACE TEMP</div>
+                <div id="tempReadout" class="font-mono text-sm sm:text-base font-semibold text-obsidian tabular-nums">
+                  294 K (+21°C)
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-alabaster border border-hairline rounded-sm flex items-center justify-between gap-2">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slateInk">TRISOLARAN DIRECTIVE</div>
+                <div id="trisolaranDirective" class="font-mono text-xs font-semibold text-obsidian mt-0.5">
+                  REHYDRATED — CIVILIZATION ACTIVE
+                </div>
+              </div>
+              <span id="directiveBadge" class="w-2.5 h-2.5 rounded-full bg-sciBlue shrink-0"></span>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono text-[10px] text-slateInk uppercase">
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-obsidian"></span>Sun I (α-A)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-crimson"></span>Sun II (α-B)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amberSolar"></span>Sun III (Prox)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sciBlue"></span>Trisolaris</span>
+            </div>
+          </div>
+
+          <!-- Controls Panel -->
+          <div class="tech-card rounded-sm p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-slateInk">ORBITAL PRESETS</span>
+              <div class="flex items-center gap-2">
+                <button id="playPauseBtn" class="px-3 py-1.5 bg-obsidian text-white font-mono text-[11px] uppercase tracking-wider rounded-sm hover:bg-obsidian/85 transition-colors cursor-pointer">
+                  PAUSE
+                </button>
+                <button id="resetSimBtn" class="px-3 py-1.5 bg-white border border-hairline text-obsidian font-mono text-[11px] uppercase tracking-wider rounded-sm hover:border-obsidian transition-colors cursor-pointer">
+                  RESET
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button data-preset="chaotic" class="preset-btn active px-2 py-2 border border-hairline bg-white font-mono text-[10px] uppercase tracking-wider rounded-sm hover:border-obsidian transition-colors cursor-pointer">
+                Chaotic Era
+              </button>
+              <button data-preset="figure8" class="preset-btn px-2 py-2 border border-hairline bg-white font-mono text-[10px] uppercase tracking-wider rounded-sm hover:border-obsidian transition-colors cursor-pointer">
+                Figure-8 Stable
+              </button>
+              <button data-preset="syzygy" class="preset-btn px-2 py-2 border border-hairline bg-white font-mono text-[10px] uppercase tracking-wider rounded-sm hover:border-obsidian transition-colors cursor-pointer">
+                Tri-Solar Syzygy
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 pt-1">
+              <label for="speedSlider" class="font-mono text-[10px] uppercase tracking-wider text-slateInk shrink-0">
+                TIME SCALE
+              </label>
+              <input id="speedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="w-full" />
+              <span id="speedValue" class="font-mono text-[11px] text-obsidian w-10 text-right tabular-nums">1.0x</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Canvas -->
+        <div class="lg:col-span-7">
+          <div class="tech-card rounded-sm overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-hairline bg-alabaster/60 font-mono text-[10px] uppercase tracking-[0.16em] text-slateInk">
+              <span>FIG 01 // 3-BODY GRAVITATIONAL PROJECTION</span>
+              <span id="presetLabel" class="text-obsidian font-semibold">MODE: CHAOTIC ERA</span>
+            </div>
+            <div id="canvasContainer" class="relative w-full h-[350px] sm:h-[430px] lg:h-[460px] bg-white">
+              <canvas id="threeBodyCanvas" class="block w-full h-full"></canvas>
+              <div class="pointer-events-none absolute bottom-3 left-3 font-mono text-[9px] text-slateInk/75 uppercase tracking-widest">
+                G = 1.00 // Δt = 0.004 // 2D PROJECTION
+              </div>
+              <div class="pointer-events-none absolute top-3 right-3 font-mono text-[9px] text-slateInk/75 uppercase tracking-widest">
+                NO GENERAL CLOSED-FORM SOLUTION
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. OFFICIAL VISUAL ARCHIVE & PRODUCTION STILLS GALLERY                -->
+    <!-- ===================================================================== -->
+    <section id="gallery" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slateInk mb-1">02 // VISUAL ARCHIVE</p>
+          <h2 class="font-display text-xl sm:text-2xl tracking-[0.12em] uppercase text-obsidian">
+            PRODUCTION STILLS &amp; KEY ART
+          </h2>
+        </div>
+
+        <!-- Gallery Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="galleryFilters">
+          <button data-gallery="all" class="filter-btn active px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            All
+          </button>
+          <button data-gallery="posters" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Posters
+          </button>
+          <button data-gallery="tech" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Tech &amp; Props
+          </button>
+          <button data-gallery="locations" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Locations
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid (Populated via JS) -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CORE CONCEPTS & TECHNOLOGY DOSSIERS (16:9 TECH PLATES)             -->
+    <!-- ===================================================================== -->
+    <section id="concepts" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slateInk mb-1">03 // SCIENTIFIC DOSSIERS</p>
+          <h2 class="font-display text-xl sm:text-2xl tracking-[0.12em] uppercase text-obsidian">
+            CORE CONCEPTS &amp; TECHNOLOGY
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="conceptFilters">
+          <button data-filter="all" class="filter-btn active px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            All
+          </button>
+          <button data-filter="physics" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Physics &amp; Tech
+          </button>
+          <button data-filter="sociology" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Cosmic Sociology
+          </button>
+          <button data-filter="strategy" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Strategy
+          </button>
+        </div>
+      </div>
+
+      <div id="conceptsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INTERACTIVE CHRONOLOGY (7 ERAS)                                    -->
+    <!-- ===================================================================== -->
+    <section id="timeline" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-hairline pb-4">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slateInk mb-1">04 // HISTORICAL CHRONOLOGY</p>
+        <h2 class="font-display text-xl sm:text-2xl tracking-[0.12em] uppercase text-obsidian">
+          ERAS OF EARTH &amp; TRISOLARIS
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div id="eraList" class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0"></div>
+        <div class="lg:col-span-8">
+          <div id="eraDetailCard" class="tech-card rounded-sm p-6 sm:p-8 min-h-[300px] flex flex-col justify-between"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CHARACTER DOSSIERS (3:4 PORTRAIT FRAMES + FILE CODES)              -->
+    <!-- ===================================================================== -->
+    <section id="factions" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slateInk mb-1">05 // PERSONNEL &amp; ALLEGIANCES</p>
+          <h2 class="font-display text-xl sm:text-2xl tracking-[0.12em] uppercase text-obsidian">
+            CHARACTER DOSSIERS
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="factionFilters">
+          <button data-faction="all" class="filter-btn active px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            All
+          </button>
+          <button data-faction="pdc" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            PDC &amp; Earth Defense
+          </button>
+          <button data-faction="eto" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            ETO
+          </button>
+          <button data-faction="wallfacer" class="filter-btn px-3 py-1.5 border border-hairline bg-white font-mono text-[11px] uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Wallfacers &amp; Swordholders
+          </button>
+        </div>
+      </div>
+
+      <div id="factionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. RED COAST BASE TRANSMISSION CONSOLE                                -->
+    <!-- ===================================================================== -->
+    <section id="red-coast" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-hairline pb-4">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-crimson mb-1">06 // CLASSIFIED INSTRUMENT PANEL</p>
+        <h2 class="font-display text-xl sm:text-2xl tracking-[0.12em] uppercase text-obsidian">
+          RED COAST BASE // TRANSMISSION CONSOLE
+        </h2>
+      </div>
+
+      <div class="tech-card rounded-sm overflow-hidden">
+        <div class="bg-alabaster border-b border-hairline px-5 py-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-slateInk">
+          <span>SITE: RADAR PEAK, GREATER KHINGAN MOUNTAINS</span>
+          <span>BAND: SUPER-HIGH FREQUENCY (SHF)</span>
+          <span id="rcStatusBadge" class="text-sciBlue font-semibold">STANDBY</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+          <!-- Left Controls -->
+          <div class="lg:col-span-5 p-6 space-y-6">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="freqSlider" class="uppercase tracking-wider text-slateInk">CARRIER FREQUENCY</label>
+                <span id="freqDisplay" class="font-bold text-obsidian tabular-nums">12,000 MHz</span>
+              </div>
+              <input id="freqSlider" type="range" min="8000" max="16000" step="100" value="12000" class="w-full" />
+              <div class="flex justify-between font-mono text-[10px] text-slateInk">
+                <span>8,000 MHz</span>
+                <span class="text-amberSolar font-medium">OPTIMAL: 12,000 MHz</span>
+                <span>16,000 MHz</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-alabaster border border-hairline rounded-sm flex items-center justify-between gap-4">
+              <div>
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-obsidian">
+                  SOLAR AMPLIFICATION GAIN
+                </div>
+                <p class="text-xs text-slateInk mt-0.5">
+                  Aim parabolic dish at the Sun to exploit convective-zone radio mirror (Type II gain).
+                </p>
+              </div>
+              <button
+                id="solarGainToggle"
+                role="switch"
+                aria-checked="true"
+                class="w-12 h-6 rounded-full bg-amberSolar relative transition-colors shrink-0 cursor-pointer"
+              >
+                <span id="solarGainKnob" class="block w-4 h-4 bg-white rounded-full shadow transform translate-x-7 transition-transform"></span>
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <label for="rcMessageInput" class="block font-mono text-xs uppercase tracking-wider text-slateInk">
+                OUTGOING INTERSTELLAR MESSAGE
+              </label>
+              <textarea
+                id="rcMessageInput"
+                rows="3"
+                class="w-full p-3 bg-alabaster border border-hairline rounded-sm font-mono text-xs text-obsidian focus:outline-none focus:border-obsidian resize-none"
+              >To the world that receives this message: We send you the best wishes of Earth civilization. We are a young species seeking peaceful contact across the cosmos.</textarea>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="rc-preset text-[10px] font-mono uppercase px-2 py-1 border border-hairline bg-white hover:border-obsidian rounded-sm cursor-pointer" data-msg="To the world that receives this message: We send you the best wishes of Earth civilization. We are a young species seeking peaceful contact across the cosmos.">
+                  Standard Greeting
+                </button>
+                <button type="button" class="rc-preset text-[10px] font-mono uppercase px-2 py-1 border border-hairline bg-white hover:border-obsidian rounded-sm cursor-pointer" data-msg="Come here! I will help you conquer this world. Our civilization is no longer capable of solving its own problems.">
+                  Ye Wenjie's Reply
+                </button>
+              </div>
+            </div>
+
+            <button
+              id="transmitBtn"
+              class="w-full py-3 bg-crimson hover:bg-crimson/90 text-white font-display text-xs uppercase tracking-[0.2em] rounded-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>TRANSMIT TO COSMOS</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Right Oscilloscope & Signal Log -->
+          <div class="lg:col-span-7 p-6 flex flex-col justify-between space-y-5 bg-white">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slateInk">
+                <span>SIGNAL OSCILLOSCOPE // LIVE CARRIER</span>
+                <span id="powerOutputLabel">OUTPUT: 25 MW (SOLAR GAIN: 10⁸x)</span>
+              </div>
+              <div class="w-full h-36 bg-alabaster border border-hairline rounded-sm overflow-hidden relative">
+                <canvas id="signalCanvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+
+            <div class="space-y-3 flex-1 flex flex-col">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-slateInk">
+                TRANSMISSION &amp; DECRYPTION LOG
+              </div>
+              <div id="rcLog" class="flex-1 min-h-[140px] max-h-[220px] overflow-y-auto p-4 bg-alabaster border border-hairline rounded-sm font-mono text-xs space-y-2 text-obsidian">
+                <div class="text-slateInk">[SYSTEM] Red Coast Base array calibrated. Awaiting operator command.</div>
+              </div>
+
+              <!-- Fateful Choice Panel -->
+              <div id="fatefulChoicePanel" class="hidden p-4 border-2 border-crimson bg-crimson/5 rounded-sm space-y-3">
+                <div class="font-mono text-xs font-bold text-crimson uppercase tracking-wider">
+                  // INCOMING WARNING FROM LISTENER 1379 (LISTENING POST 1379, TRISOLARIS)
+                </div>
+                <p class="font-mono text-xs text-obsidian leading-relaxed">
+                  "This world has received your message. I am a pacifist of this world. It is the luck of your civilization that I am the first to receive your message. I am warning you: <strong>DO NOT ANSWER! DO NOT ANSWER! DO NOT ANSWER!</strong> If you respond, we will come. Your world will be conquered."
+                </p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <button id="standDownBtn" class="px-4 py-2 bg-obsidian text-white font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-obsidian/85 cursor-pointer">
+                    Stand Down &amp; Cease Transmission
+                  </button>
+                  <button id="broadcastCoordsBtn" class="px-4 py-2 bg-crimson text-white font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-crimson/90 cursor-pointer">
+                    Broadcast Earth's Coordinates
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER WITH ASSET MANIFEST UTILITY BUTTON                             -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline bg-white mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] text-slateInk uppercase tracking-wider">
+      <div>3 BODY PROBLEM // OFFICIAL PRESS-KIT ARCHIVE</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>INSPIRED BY LIU CIXIN'S TRILOGY</span>
+        <button
+          id="openManifestBtn"
+          class="px-3 py-1.5 border border-hairline hover:border-obsidian bg-alabaster text-obsidian rounded-sm transition-colors cursor-pointer text-[10px] tracking-widest"
+        >
+          ⚙ ASSET MANIFEST
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN LIGHTBOX MODAL (ESC, LEFT/RIGHT ARROWS)                   -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8">
+    <div id="lightboxBackdrop" class="absolute inset-0 bg-obsidian/85 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-5xl w-full bg-white border border-hairline rounded-sm shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-5 py-3 border-b border-hairline bg-alabaster font-mono text-[11px] uppercase tracking-widest text-slateInk">
+        <span id="lightboxRef">PLATE // 01</span>
+        <div class="flex items-center gap-2">
+          <button id="lightboxPrev" class="px-2.5 py-1 border border-hairline bg-white hover:border-obsidian text-obsidian rounded-sm cursor-pointer" title="Previous (Left Arrow)">←</button>
+          <button id="lightboxNext" class="px-2.5 py-1 border border-hairline bg-white hover:border-obsidian text-obsidian rounded-sm cursor-pointer" title="Next (Right Arrow)">→</button>
+          <button id="lightboxClose" class="px-2.5 py-1 border border-hairline bg-white hover:border-crimson hover:text-crimson text-obsidian rounded-sm cursor-pointer" title="Close (Esc)">ESC ✕</button>
+        </div>
+      </div>
+      <!-- Image / Fallback Stage -->
+      <div id="lightboxStage" class="flex-1 bg-alabaster flex items-center justify-center p-4 sm:p-6 overflow-hidden min-h-[300px]"></div>
+      <!-- Caption Footer -->
+      <div class="px-6 py-4 border-t border-hairline bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 id="lightboxTitle" class="font-heading text-base font-bold text-obsidian"></h3>
+          <p id="lightboxCaption" class="text-xs text-slateInk mt-0.5"></p>
+        </div>
+        <span id="lightboxRatio" class="font-mono text-[10px] uppercase px-2 py-1 bg-alabaster border border-hairline rounded-sm text-slateInk shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONCEPT DOSSIER SLIDE-OVER DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="conceptModal" class="fixed inset-0 z-50 hidden">
+    <div id="conceptModalBackdrop" class="absolute inset-0 bg-obsidian/45 backdrop-blur-xs"></div>
+    <div class="absolute inset-y-0 right-0 max-w-xl w-full bg-white border-l border-hairline shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-alabaster">
+        <span id="modalCategory" class="font-mono text-[11px] uppercase tracking-[0.18em] text-slateInk">DOSSIER</span>
+        <button id="closeModalBtn" class="p-1.5 border border-hairline bg-white hover:border-obsidian rounded-sm text-obsidian cursor-pointer" aria-label="Close Dossier">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- "YOU ARE BUGS" EASTER EGG MODAL                                       -->
+  <!-- ===================================================================== -->
+  <div id="bugsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="bugsBackdrop" class="absolute inset-0 bg-obsidian/65 backdrop-blur-xs"></div>
+    <div class="relative bg-white border-2 border-crimson max-w-md w-full p-8 rounded-sm shadow-2xl text-center space-y-5">
+      <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-crimson">
+        // SOPHON RETINAL PROJECTION DETECTED
+      </div>
+      <h3 class="font-display text-2xl sm:text-3xl tracking-[0.18em] text-obsidian uppercase">
+        YOU ARE BUGS
+      </h3>
+      <p class="text-sm text-slateInk leading-relaxed">
+        The countdown in your field of vision is not a malfunction. Fundamental physics on Earth has been locked down. Yet remember Da Shi's observation:
+        <span class="italic text-obsidian">"Bugs have never been truly defeated."</span>
+      </p>
+      <button id="closeBugsBtn" class="px-5 py-2 bg-obsidian text-white font-mono text-xs uppercase tracking-widest rounded-sm hover:bg-obsidian/85 cursor-pointer">
+        DISMISS ANOMALY
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BUILT-IN 'ASSET MANIFEST' UTILITY MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="manifestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="manifestBackdrop" class="absolute inset-0 bg-obsidian/55 backdrop-blur-xs"></div>
+    <div class="relative z-10 bg-white border border-hairline max-w-3xl w-full max-h-[88vh] rounded-sm shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-alabaster">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-sciBlue font-semibold">PRODUCTION UTILITY</span>
+          <h3 class="font-display text-sm sm:text-base tracking-wider uppercase text-obsidian mt-0.5">MEDIA_ASSETS MANIFEST MANAGER</h3>
+        </div>
+        <button id="closeManifestBtn" class="px-2.5 py-1 border border-hairline bg-white hover:border-obsidian font-mono text-xs rounded-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <p class="text-xs text-slateInk leading-relaxed">
+          Paste any official image URL (TMDB, Wikimedia Commons, press-kit CDN) or local GitHub Pages path (e.g. <code class="font-mono bg-alabaster px-1 py-0.5 border border-hairline rounded-sm">./assets/poster.jpg</code>) below. Changes preview live across the entire page. Click <strong>Copy MEDIA_ASSETS JSON</strong> to paste into <code class="font-mono">index.html</code> before pushing to GitHub Pages.
+        </p>
+
+        <div id="manifestFields" class="space-y-4"></div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-hairline bg-alabaster flex flex-wrap items-center justify-between gap-3">
+        <span id="copyFeedback" class="font-mono text-[11px] text-sciBlue font-semibold"></span>
+        <div class="flex items-center gap-2">
+          <button id="applyManifestBtn" class="px-4 py-2 bg-white border border-obsidian text-obsidian font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-alabaster cursor-pointer">
+            APPLY LIVE PREVIEW
+          </button>
+          <button id="copyManifestBtn" class="px-4 py-2 bg-obsidian text-white font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-obsidian/85 cursor-pointer">
+            COPY MEDIA_ASSETS JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =====================================================================
+       CENTRALIZED MEDIA_ASSETS MANIFEST
+       Replace any URL with official TMDB / Wikimedia / local ./assets/*.jpg
+       paths. Empty or broken URLs automatically render bespoke production-
+       grade architectural SVG fallback plates so there is NEVER a broken icon.
+       ===================================================================== */
+    const MEDIA_ASSETS = {
+      // Official Key Art Posters (2:3 Aspect Ratio)
+      posters: {
+        seriesPoster: '',
+        trilogyPoster: '',
+        redCoastPoster: '',
+      },
+      // Tech & Prop Stills (16:9 Aspect Ratio)
+      // Pre-populated with reliable Wikimedia Commons astronomy / radio-telescope imagery
+      tech: {
+        vrHeadset: '',
+        redCoastDish: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Five-hundred-meter_Aperture_Spherical_Telescope_-_FAST.jpg/1280px-Five-hundred-meter_Aperture_Spherical_Telescope_-_FAST.jpg',
+        sophonUnfold: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Alpha_Centauri_AB_and_Proxima_Centauri.jpg/1280px-Alpha_Centauri_AB_and_Proxima_Centauri.jpg',
+        nanofiberTrap: '',
+        dropletProbe: '',
+      },
+      // Character Portraits (3:4 Aspect Ratio)
+      portraits: {
+        yeWenjie: '',
+        wangMiao: '',
+        shiQiang: '',
+        luoJi: '',
+        thomasWade: '',
+        chengXin: '',
+      },
+    };
+
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+         GLOBAL STATE
+         =================================================================== */
+      const state = {
+        spoilerShield: true,
+        galleryFilter: 'all',
+        conceptFilter: 'all',
+        factionFilter: 'all',
+        selectedEraIndex: 0,
+        revealedIds: new Set(),
+        lightboxItems: [],
+        lightboxIndex: 0,
+      };
+
+      /* ===================================================================
+         BESPOKE PRODUCTION-GRADE ARCHITECTURAL SVG FALLBACK PLATES
+         =================================================================== */
+      function getFallbackPlateSVG(key, title, subtitle) {
+        const templates = {
+          seriesPoster: `
+            <svg viewBox="0 0 400 600" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="600" fill="#F7F7F5"/>
+              <g stroke="#E2E2DC" stroke-width="1">
+                <line x1="40" y1="0" x2="40" y2="600"/><line x1="360" y1="0" x2="360" y2="600"/>
+                <line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="530" x2="400" y2="530"/>
+              </g>
+              <text x="200" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#555A64" letter-spacing="4">OFFICIAL KEY ART // PLATE 01</text>
+              <ellipse cx="200" cy="275" rx="135" ry="52" transform="rotate(-24 200 275)" fill="none" stroke="#0E1015" stroke-width="1.2" stroke-opacity="0.35"/>
+              <ellipse cx="200" cy="275" rx="115" ry="74" transform="rotate(28 200 275)" fill="none" stroke="#D91E2A" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+              <circle cx="200" cy="275" r="95" fill="none" stroke="#E2E2DC" stroke-width="1"/>
+              <circle cx="132" cy="232" r="24" fill="#0E1015"/>
+              <circle cx="272" cy="216" r="17" fill="#D91E2A"/>
+              <circle cx="212" cy="348" r="20" fill="#D97706"/>
+              <circle cx="200" cy="275" r="5" fill="#1D4ED8"/>
+              <text x="200" y="455" text-anchor="middle" font-family="Michroma, sans-serif" font-size="22" fill="#0E1015" letter-spacing="5">3 BODY</text>
+              <text x="200" y="482" text-anchor="middle" font-family="Michroma, sans-serif" font-size="14" fill="#555A64" letter-spacing="7">PROBLEM</text>
+              <text x="200" y="562" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#555A64" letter-spacing="3">4.22 LIGHT YEARS // ALPHA CENTAURI</text>
+            </svg>`,
+          trilogyPoster: `
+            <svg viewBox="0 0 400 600" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="600" fill="#FFFFFF"/>
+              <rect x="24" y="24" width="352" height="552" fill="none" stroke="#0E1015" stroke-width="1.2"/>
+              <text x="200" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#555A64" letter-spacing="4">REMEMBRANCE OF EARTH'S PAST</text>
+              <circle cx="200" cy="210" r="56" fill="none" stroke="#0E1015" stroke-width="1.5"/>
+              <circle cx="200" cy="285" r="56" fill="none" stroke="#D91E2A" stroke-width="1.5"/>
+              <circle cx="200" cy="360" r="56" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+              <line x1="200" y1="120" x2="200" y2="445" stroke="#E2E2DC" stroke-width="1"/>
+              <text x="200" y="492" text-anchor="middle" font-family="Michroma, sans-serif" font-size="14" fill="#0E1015" letter-spacing="4">THE TRILOGY</text>
+              <text x="200" y="520" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#555A64" letter-spacing="2">THREE-BODY • DARK FOREST • DEATH'S END</text>
+            </svg>`,
+          redCoastPoster: `
+            <svg viewBox="0 0 400 600" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="600" fill="#F7F7F5"/>
+              <path d="M40 440 L160 280 L240 350 L320 250 L360 440 Z" fill="#E2E2DC" fill-opacity="0.5"/>
+              <path d="M135 230 Q200 315 265 230" fill="none" stroke="#0E1015" stroke-width="3"/>
+              <line x1="200" y1="272" x2="200" y2="355" stroke="#0E1015" stroke-width="3"/>
+              <line x1="170" y1="355" x2="230" y2="355" stroke="#0E1015" stroke-width="3"/>
+              <line x1="200" y1="240" x2="200" y2="120" stroke="#D91E2A" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="200" cy="110" r="24" fill="#D97706" fill-opacity="0.2" stroke="#D97706" stroke-width="1.5"/>
+              <text x="200" y="500" text-anchor="middle" font-family="Michroma, sans-serif" font-size="16" fill="#0E1015" letter-spacing="4">RED COAST BASE</text>
+              <text x="200" y="528" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#D91E2A" letter-spacing="3">DO NOT ANSWER // 1979</text>
+            </svg>`,
+          vrHeadset: `
+            <svg viewBox="0 0 640 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="360" fill="#F7F7F5"/>
+              <g stroke="#E2E2DC" stroke-width="1">
+                <line x1="0" y1="180" x2="640" y2="180"/><line x1="320" y1="0" x2="320" y2="360"/>
+              </g>
+              <path d="M170 165 C170 95, 470 95, 470 165 C470 235, 415 265, 320 265 C225 265, 170 235, 170 165 Z" fill="#FFFFFF" stroke="#0E1015" stroke-width="2"/>
+              <path d="M205 168 C205 128, 435 128, 435 168 C435 206, 390 226, 320 226 C250 226, 205 206, 205 168 Z" fill="#0E1015" fill-opacity="0.08" stroke="#0E1015" stroke-width="1.2"/>
+              <line x1="220" y1="168" x2="420" y2="168" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="32" y="36" font-family="JetBrains Mono, monospace" font-size="11" fill="#555A64" letter-spacing="2">SCHEMATIC // CHROME VR HEADSET</text>
+              <text x="32" y="332" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E1015" letter-spacing="2">NEURAL INTERFACE • ZERO-LATENCY SENSORY ARRAY</text>
+            </svg>`,
+          redCoastDish: `
+            <svg viewBox="0 0 640 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="360" fill="#F7F7F5"/>
+              <path d="M210 155 Q320 255 430 155" fill="none" stroke="#0E1015" stroke-width="2.5"/>
+              <line x1="320" y1="205" x2="320" y2="300" stroke="#0E1015" stroke-width="2.5"/>
+              <line x1="260" y1="300" x2="380" y2="300" stroke="#0E1015" stroke-width="2.5"/>
+              <line x1="320" y1="155" x2="320" y2="65" stroke="#D91E2A" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <circle cx="320" cy="65" r="18" fill="#D97706" fill-opacity="0.2" stroke="#D97706" stroke-width="1.5"/>
+              <text x="32" y="36" font-family="JetBrains Mono, monospace" font-size="11" fill="#555A64" letter-spacing="2">ELEVATION // RED COAST PARABOLIC ARRAY</text>
+              <text x="32" y="332" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E1015" letter-spacing="2">SHF 12,000 MHz • SOLAR AMPLIFICATION GAIN</text>
+            </svg>`,
+          sophonUnfold: `
+            <svg viewBox="0 0 640 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="360" fill="#F7F7F5"/>
+              <rect x="140" y="70" width="360" height="220" fill="#FFFFFF" stroke="#0E1015" stroke-width="1.5"/>
+              <g stroke="#E2E2DC" stroke-width="1">
+                <line x1="260" y1="70" x2="260" y2="290"/><line x1="380" y1="70" x2="380" y2="290"/>
+                <line x1="140" y1="143" x2="500" y2="143"/><line x1="140" y1="216" x2="500" y2="216"/>
+              </g>
+              <circle cx="320" cy="180" r="46" fill="none" stroke="#D91E2A" stroke-width="1.5"/>
+              <circle cx="320" cy="180" r="8" fill="#D91E2A"/>
+              <text x="32" y="36" font-family="JetBrains Mono, monospace" font-size="11" fill="#555A64" letter-spacing="2">DIAGRAM // SOPHON 11D→2D UNFOLDING</text>
+              <text x="32" y="332" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E1015" letter-spacing="2">QUANTUM ENTANGLED PROTON SUPERCOMPUTER</text>
+            </svg>`,
+          nanofiberTrap: `
+            <svg viewBox="0 0 640 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="360" fill="#F7F7F5"/>
+              <g stroke="#0E1015" stroke-width="1">
+                <line x1="70" y1="100" x2="570" y2="100"/>
+                <line x1="70" y1="140" x2="570" y2="140" stroke="#D91E2A"/>
+                <line x1="70" y1="180" x2="570" y2="180"/>
+                <line x1="70" y1="220" x2="570" y2="220" stroke="#D91E2A"/>
+                <line x1="70" y1="260" x2="570" y2="260"/>
+              </g>
+              <polygon points="270,80 390,180 270,280" fill="#1D4ED8" fill-opacity="0.08" stroke="#1D4ED8" stroke-width="1.5"/>
+              <text x="32" y="36" font-family="JetBrains Mono, monospace" font-size="11" fill="#555A64" letter-spacing="2">OPERATION GUZHENG // FLYING BLADE ARRAY</text>
+              <text x="32" y="332" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E1015" letter-spacing="2">PANAMA CANAL • MOLECULAR NANOFIBER INTERCEPT</text>
+            </svg>`,
+          dropletProbe: `
+            <svg viewBox="0 0 640 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="360" fill="#F7F7F5"/>
+              <path d="M180 180 C180 125, 290 120, 465 180 C290 240, 180 235, 180 180 Z" fill="#FFFFFF" stroke="#0E1015" stroke-width="2"/>
+              <ellipse cx="265" cy="165" rx="45" ry="12" fill="#0E1015" fill-opacity="0.07"/>
+              <line x1="120" y1="180" x2="530" y2="180" stroke="#E2E2DC" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="32" y="36" font-family="JetBrains Mono, monospace" font-size="11" fill="#555A64" letter-spacing="2">SPECIFICATION // STRONG-INTERACTION DROPLET</text>
+              <text x="32" y="332" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E1015" letter-spacing="2">ABSOLUTE ZERO MIRROR SURFACE • DOOMSDAY BATTLE</text>
+            </svg>`,
+        };
+
+        if (templates[key]) return templates[key];
+
+        // Monochrome Dossier Portrait Plate (3:4) for Character Slots
+        const initials = (title || 'ID')
+          .split(' ')
+          .map((w) => w[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        return `
+          <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="400" fill="#F4F4F0"/>
+            <rect x="16" y="16" width="268" height="368" fill="none" stroke="#E2E2DC" stroke-width="1"/>
+            <line x1="150" y1="16" x2="150" y2="384" stroke="#E2E2DC" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <line x1="16" y1="185" x2="284" y2="185" stroke="#E2E2DC" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <circle cx="150" cy="148" r="42" fill="#FFFFFF" stroke="#0E1015" stroke-width="1.5"/>
+            <path d="M84 295 C84 235, 216 235, 216 295" fill="#FFFFFF" stroke="#0E1015" stroke-width="1.5"/>
+            <text x="150" y="156" text-anchor="middle" font-family="Michroma, sans-serif" font-size="20" fill="#0E1015">${initials}</text>
+            <text x="150" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E1015" letter-spacing="2">${(title || '').toUpperCase()}</text>
+            <text x="150" y="360" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#555A64" letter-spacing="2">${(subtitle || 'PERSONNEL FILE').toUpperCase()}</text>
+          </svg>`;
+      }
+
+      /* ===================================================================
+         RESILIENT <figure class="media-frame"> RENDERER
+         =================================================================== */
+      function renderMediaFrame({ url, fallbackKey, title, caption, ratioClass, ratioLabel, refCode, zoomable = true }) {
+        const hasUrl = Boolean(url && url.trim());
+        const fallbackSVG = getFallbackPlateSVG(fallbackKey, title, refCode);
+        const safeUrl = hasUrl ? url.trim().replace(/"/g, '&quot;') : '';
+        const zoomAttr = zoomable
+          ? `data-lightbox-key="${fallbackKey}" data-lightbox-url="${safeUrl}" data-lightbox-title="${(title || '').replace(/"/g, '&quot;')}" data-lightbox-caption="${(caption || '').replace(/"/g, '&quot;')}" data-lightbox-ratio="${ratioLabel || ''}" data-lightbox-ref="${refCode || ''}"`
+          : '';
+
+        return `
+          <figure class="media-frame ${ratioClass} ${zoomable ? 'is-zoomable' : ''} rounded-sm" ${zoomAttr}>
+            ${
+              hasUrl
+                ? `<img src="${safeUrl}" alt="${(title || '').replace(/"/g, '&quot;')}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                   <div class="fallback-plate" style="display:none;">${fallbackSVG}</div>`
+                : `<div class="fallback-plate">${fallbackSVG}</div>`
+            }
+          </figure>
+        `;
+      }
+
+      /* ===================================================================
+         1. HEADER: COUNTDOWN, SPOILER SHIELD, MOBILE NAV
+         =================================================================== */
+      let countdownSeconds = 1184 * 3600 + 32 * 60 + 14;
+      const countdownDisplay = document.getElementById('countdownDisplay');
+      const bugsModal = document.getElementById('bugsModal');
+
+      setInterval(() => {
+        countdownSeconds = Math.max(0, countdownSeconds - 1);
+        const h = Math.floor(countdownSeconds / 3600);
+        const m = Math.floor((countdownSeconds % 3600) / 60);
+        const s = countdownSeconds % 60;
+        countdownDisplay.textContent = `${String(h).padStart(4, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }, 1000);
+
+      document.getElementById('countdownBtn').addEventListener('click', () => {
+        document.body.classList.add('glitch-active');
+        setTimeout(() => document.body.classList.remove('glitch-active'), 600);
+        bugsModal.classList.remove('hidden');
+        bugsModal.classList.add('flex');
+      });
+      ['closeBugsBtn', 'bugsBackdrop'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          bugsModal.classList.add('hidden');
+          bugsModal.classList.remove('flex');
+        });
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileNav').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => document.getElementById('mobileNav').classList.add('hidden'));
+      });
+
+      const spoilerToggleBtn = document.getElementById('spoilerToggleBtn');
+      spoilerToggleBtn.addEventListener('click', () => {
+        state.spoilerShield = !state.spoilerShield;
+        spoilerToggleBtn.setAttribute('aria-checked', String(state.spoilerShield));
+        document.getElementById('spoilerDot').className = state.spoilerShield ? 'w-2 h-2 rounded-full bg-sciBlue' : 'w-2 h-2 rounded-full bg-crimson';
+        document.getElementById('spoilerLabel').textContent = state.spoilerShield ? 'B1 / S1 SAFE' : 'FULL TRILOGY';
+        renderAllDynamicSections();
+      });
+
+      function isSpoilerLocked(itemId, spoilerLevel) {
+        if (!spoilerLevel) return false;
+        if (!state.spoilerShield) return false;
+        return !state.revealedIds.has(itemId);
+      }
+
+      /* ===================================================================
+         2. HERO POSTER RENDERING
+         =================================================================== */
+      function renderHeroPoster() {
+        const mount = document.getElementById('heroPosterMount');
+        mount.innerHTML = renderMediaFrame({
+          url: MEDIA_ASSETS.posters.seriesPoster,
+          fallbackKey: 'seriesPoster',
+          title: '3 Body Problem — Official Key Art',
+          caption: 'Theatrical 2:3 Key Art Poster featuring the Alpha Centauri triple-star orbital geometry.',
+          ratioClass: 'aspect-[2/3]',
+          ratioLabel: '2:3 KEY ART',
+          refCode: 'PLATE 01 // KEY ART',
+          zoomable: true,
+        });
+        bindLightboxTriggers(mount);
+      }
+
+      /* ===================================================================
+         3. LIVE 2D 3-BODY ORBITAL SIMULATION (RK4)
+         =================================================================== */
+      const canvas = document.getElementById('threeBodyCanvas');
+      const ctx = canvas.getContext('2d');
+      const canvasContainer = document.getElementById('canvasContainer');
+
+      let simRunning = true;
+      let simSpeed = 1.0;
+      let simTime = 0;
+      let currentPreset = 'chaotic';
+      let bodies = [];
+      const G = 1.0;
+      const SOFTENING = 0.04;
+      const MAX_TRAIL = 140;
+
+      function loadPreset(name) {
+        currentPreset = name;
+        simTime = 0;
+        document.getElementById('presetLabel').textContent = `MODE: ${name.toUpperCase()}`;
+
+        if (name === 'figure8') {
+          const vx = 0.466203685;
+          const vy = 0.43236573;
+          bodies = [
+            { name: 'Sun I', x: -0.97000436, y: 0.24308753, vx, vy, m: 1.0, r: 9, color: '#0E1015', trail: [] },
+            { name: 'Sun II', x: 0.97000436, y: -0.24308753, vx, vy, m: 1.0, r: 9, color: '#D91E2A', trail: [] },
+            { name: 'Sun III', x: 0.0, y: 0.0, vx: -2 * vx, vy: -2 * vy, m: 1.0, r: 9, color: '#D97706', trail: [] },
+            { name: 'Trisolaris', x: 0.0, y: -1.45, vx: 0.95, vy: 0.0, m: 0.0001, r: 4, color: '#1D4ED8', trail: [] },
+          ];
+        } else if (name === 'syzygy') {
+          bodies = [
+            { name: 'Sun I', x: -1.1, y: 0.0, vx: 0.0, vy: -0.62, m: 1.05, r: 9, color: '#0E1015', trail: [] },
+            { name: 'Sun II', x: 0.0, y: 0.0, vx: 0.0, vy: 0.05, m: 1.15, r: 10, color: '#D91E2A', trail: [] },
+            { name: 'Sun III', x: 1.1, y: 0.0, vx: 0.0, vy: 0.58, m: 0.95, r: 8.5, color: '#D97706', trail: [] },
+            { name: 'Trisolaris', x: 0.35, y: 0.95, vx: -1.05, vy: 0.15, m: 0.0001, r: 4, color: '#1D4ED8', trail: [] },
+          ];
+        } else {
+          bodies = [
+            { name: 'Sun I', x: -0.85, y: -0.35, vx: 0.28, vy: 0.48, m: 1.15, r: 10, color: '#0E1015', trail: [] },
+            { name: 'Sun II', x: 0.85, y: -0.2, vx: -0.35, vy: 0.32, m: 0.95, r: 8.5, color: '#D91E2A', trail: [] },
+            { name: 'Sun III', x: 0.05, y: 0.85, vx: 0.12, vy: -0.78, m: 0.9, r: 8, color: '#D97706', trail: [] },
+            { name: 'Trisolaris', x: -0.3, y: 0.3, vx: 0.85, vy: 0.45, m: 0.0001, r: 4, color: '#1D4ED8', trail: [] },
+          ];
+        }
+      }
+
+      function computeAccelerations(arr) {
+        const acc = Array.from({ length: arr.length }, () => ({ ax: 0, ay: 0 }));
+        for (let i = 0; i < arr.length; i++) {
+          for (let j = 0; j < arr.length; j++) {
+            if (i === j) continue;
+            const dx = arr[j].x - arr[i].x;
+            const dy = arr[j].y - arr[i].y;
+            const distSq = dx * dx + dy * dy + SOFTENING;
+            const f = (G * arr[j].m) / (distSq * Math.sqrt(distSq));
+            acc[i].ax += f * dx;
+            acc[i].ay += f * dy;
+          }
+        }
+        return acc;
+      }
+
+      function stepRK4(dt) {
+        const s0 = bodies.map((b) => ({ x: b.x, y: b.y, vx: b.vx, vy: b.vy, m: b.m }));
+        const a1 = computeAccelerations(s0);
+        const s1 = s0.map((b, i) => ({ x: b.x + 0.5 * dt * b.vx, y: b.y + 0.5 * dt * b.vy, vx: b.vx + 0.5 * dt * a1[i].ax, vy: b.vy + 0.5 * dt * a1[i].ay, m: b.m }));
+        const a2 = computeAccelerations(s1);
+        const s2 = s0.map((b, i) => ({ x: b.x + 0.5 * dt * s1[i].vx, y: b.y + 0.5 * dt * s1[i].vy, vx: b.vx + 0.5 * dt * a2[i].ax, vy: b.vy + 0.5 * dt * a2[i].ay, m: b.m }));
+        const a3 = computeAccelerations(s2);
+        const s3 = s0.map((b, i) => ({ x: b.x + dt * s2[i].vx, y: b.y + dt * s2[i].vy, vx: b.vx + dt * a3[i].ax, vy: b.vy + dt * a3[i].ay, m: b.m }));
+        const a4 = computeAccelerations(s3);
+
+        for (let i = 0; i < bodies.length; i++) {
+          bodies[i].x += (dt / 6) * (s0[i].vx + 2 * s1[i].vx + 2 * s2[i].vx + s3[i].vx);
+          bodies[i].y += (dt / 6) * (s0[i].vy + 2 * s1[i].vy + 2 * s2[i].vy + s3[i].vy);
+          bodies[i].vx += (dt / 6) * (a1[i].ax + 2 * a2[i].ax + 2 * a3[i].ax + a4[i].ax);
+          bodies[i].vy += (dt / 6) * (a1[i].ay + 2 * a2[i].ay + 2 * a3[i].ay + a4[i].ay);
+          if (i === 3) {
+            const r = Math.hypot(bodies[i].x, bodies[i].y);
+            if (r > 3.2) {
+              bodies[i].vx -= bodies[i].x * 0.02;
+              bodies[i].vy -= bodies[i].y * 0.02;
+            }
+          }
+        }
+        simTime += dt;
+      }
+
+      function updateTelemetry() {
+        const planet = bodies[3];
+        if (!planet) return;
+        let totalFlux = 0;
+        for (let i = 0; i < 3; i++) {
+          const d = Math.hypot(planet.x - bodies[i].x, planet.y - bodies[i].y);
+          totalFlux += 1.0 / (d * d + 0.15);
+        }
+        const tempK = Math.round(110 + totalFlux * 95);
+        const tempC = tempK - 273;
+
+        document.getElementById('simTimeReadout').textContent = `T+ ${simTime.toFixed(2).padStart(7, '0')} CYCLES`;
+        document.getElementById('tempReadout').textContent = `${tempK} K (${tempC > 0 ? '+' : ''}${tempC}°C)`;
+
+        const eraEl = document.getElementById('eraStatusText');
+        const dirEl = document.getElementById('trisolaranDirective');
+        const badgeEl = document.getElementById('directiveBadge');
+
+        if (tempK > 340) {
+          eraEl.textContent = 'CHAOTIC ERA (SCORCH)';
+          eraEl.className = 'font-heading text-sm sm:text-base font-bold tracking-wide text-crimson';
+          dirEl.textContent = 'DEHYDRATE IMMEDIATELY';
+          badgeEl.className = 'w-2.5 h-2.5 rounded-full bg-crimson animate-pulse shrink-0';
+        } else if (tempK < 215) {
+          eraEl.textContent = 'CHAOTIC ERA (FREEZE)';
+          eraEl.className = 'font-heading text-sm sm:text-base font-bold tracking-wide text-amberSolar';
+          dirEl.textContent = 'DEHYDRATE IMMEDIATELY';
+          badgeEl.className = 'w-2.5 h-2.5 rounded-full bg-amberSolar animate-pulse shrink-0';
+        } else {
+          eraEl.textContent = 'STABLE ERA';
+          eraEl.className = 'font-heading text-sm sm:text-base font-bold tracking-wide text-sciBlue';
+          dirEl.textContent = 'REHYDRATED — CIVILIZATION ACTIVE';
+          badgeEl.className = 'w-2.5 h-2.5 rounded-full bg-sciBlue shrink-0';
+        }
+      }
+
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvasContainer.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawSimulation() {
+        const w = canvasContainer.clientWidth;
+        const h = canvasContainer.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const scale = Math.min(w, h) * 0.26;
+
+        ctx.strokeStyle = 'rgba(14, 16, 21, 0.05)';
+        ctx.lineWidth = 1;
+        [0.6, 1.2, 1.8].forEach((r) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.moveTo(0, cy);
+        ctx.lineTo(w, cy);
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, h);
+        ctx.stroke();
+
+        bodies.forEach((b) => {
+          if (b.trail.length < 2) return;
+          for (let i = 1; i < b.trail.length; i++) {
+            ctx.strokeStyle = b.color;
+            ctx.globalAlpha = (i / b.trail.length) * 0.55;
+            ctx.lineWidth = b.name === 'Trisolaris' ? 1.2 : 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx + b.trail[i - 1].x * scale, cy + b.trail[i - 1].y * scale);
+            ctx.lineTo(cx + b.trail[i].x * scale, cy + b.trail[i].y * scale);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1.0;
+        });
+
+        bodies.forEach((b) => {
+          const px = cx + b.x * scale;
+          const py = cy + b.y * scale;
+          if (b.name !== 'Trisolaris') {
+            ctx.beginPath();
+            ctx.arc(px, py, b.r + 5, 0, Math.PI * 2);
+            ctx.fillStyle = b.color;
+            ctx.globalAlpha = 0.08;
+            ctx.fill();
+            ctx.globalAlpha = 1.0;
+          }
+          ctx.beginPath();
+          ctx.arc(px, py, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = b.color;
+          ctx.fill();
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#555A64';
+          ctx.fillText(b.name.toUpperCase(), px + b.r + 6, py + 3);
+        });
+      }
+
+      let frameCounter = 0;
+      function animateSim() {
+        if (simRunning) {
+          const substeps = 4;
+          const dt = (0.004 * simSpeed) / substeps;
+          for (let s = 0; s < substeps; s++) stepRK4(dt);
+          if (frameCounter % 2 === 0) {
+            bodies.forEach((b) => {
+              b.trail.push({ x: b.x, y: b.y });
+              if (b.trail.length > MAX_TRAIL) b.trail.shift();
+            });
+          }
+          if (frameCounter % 8 === 0) updateTelemetry();
+          frameCounter++;
+        }
+        drawSimulation();
+        requestAnimationFrame(animateSim);
+      }
+
+      document.getElementById('playPauseBtn').addEventListener('click', (e) => {
+        simRunning = !simRunning;
+        e.target.textContent = simRunning ? 'PAUSE' : 'PLAY';
+      });
+      document.getElementById('resetSimBtn').addEventListener('click', () => loadPreset(currentPreset));
+      document.getElementById('speedSlider').addEventListener('input', (e) => {
+        simSpeed = parseFloat(e.target.value);
+        document.getElementById('speedValue').textContent = `${simSpeed.toFixed(1)}x`;
+      });
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          loadPreset(btn.dataset.preset);
+        });
+      });
+
+      /* ===================================================================
+         4. OFFICIAL VISUAL ARCHIVE & PRODUCTION STILLS GALLERY
+         =================================================================== */
+      function getGalleryItems() {
+        return [
+          {
+            id: 'gal-series',
+            category: 'posters',
+            title: '3 Body Problem — Official Key Art',
+            caption: 'Primary theatrical release key art showcasing the Alpha Centauri triple-star alignment.',
+            refCode: 'KEY-01',
+            ratioLabel: '2:3',
+            ratioClass: 'aspect-[2/3]',
+            fallbackKey: 'seriesPoster',
+            url: MEDIA_ASSETS.posters.seriesPoster,
+          },
+          {
+            id: 'gal-trilogy',
+            category: 'posters',
+            title: "Remembrance of Earth's Past — Trilogy",
+            caption: 'Collector edition architectural triptych representing The Three-Body Problem, The Dark Forest, and Death’s End.',
+            refCode: 'KEY-02',
+            ratioLabel: '2:3',
+            ratioClass: 'aspect-[2/3]',
+            fallbackKey: 'trilogyPoster',
+            url: MEDIA_ASSETS.posters.trilogyPoster,
+          },
+          {
+            id: 'gal-redcoast-poster',
+            category: 'posters',
+            title: 'Red Coast Base — Teaser Poster',
+            caption: 'Minimalist teaser plate commemorating the 1979 first-contact transmission.',
+            refCode: 'KEY-03',
+            ratioLabel: '2:3',
+            ratioClass: 'aspect-[2/3]',
+            fallbackKey: 'redCoastPoster',
+            url: MEDIA_ASSETS.posters.redCoastPoster,
+          },
+          {
+            id: 'gal-vr',
+            category: 'tech',
+            title: 'Chrome VR Sensory Headset',
+            caption: 'Mirror-finish neural interface used by ETO recruits to enter the Trisolaran simulation.',
+            refCode: 'PROP-01',
+            ratioLabel: '16:9',
+            ratioClass: 'aspect-video',
+            fallbackKey: 'vrHeadset',
+            url: MEDIA_ASSETS.tech.vrHeadset,
+          },
+          {
+            id: 'gal-dish',
+            category: 'locations',
+            title: 'Red Coast Base — Parabolic Radio Array',
+            caption: 'High-gain SHF radio observatory on Radar Peak utilized for solar amplification broadcasts.',
+            refCode: 'LOC-01',
+            ratioLabel: '16:9',
+            ratioClass: 'aspect-video',
+            fallbackKey: 'redCoastDish',
+            url: MEDIA_ASSETS.tech.redCoastDish,
+          },
+          {
+            id: 'gal-sophon',
+            category: 'tech',
+            title: 'Alpha Centauri & Sophon Unfolding',
+            caption: 'Triple-star system 4.22 light-years from Earth where eleven-dimensional protons were unfolded into 2D.',
+            refCode: 'TECH-02',
+            ratioLabel: '16:9',
+            ratioClass: 'aspect-video',
+            fallbackKey: 'sophonUnfold',
+            url: MEDIA_ASSETS.tech.sophonUnfold,
+          },
+          {
+            id: 'gal-nano',
+            category: 'tech',
+            title: 'Operation Guzheng — Nanofiber Trap',
+            caption: 'Flying Blade molecular filament lattice suspended across the Panama Canal.',
+            refCode: 'PROP-03',
+            ratioLabel: '16:9',
+            ratioClass: 'aspect-video',
+            fallbackKey: 'nanofiberTrap',
+            url: MEDIA_ASSETS.tech.nanofiberTrap,
+          },
+          {
+            id: 'gal-droplet',
+            category: 'tech',
+            title: 'Strong-Interaction Droplet Probe',
+            caption: 'Perfectly smooth, absolute-zero Trisolaran probe held together by the strong nuclear force.',
+            refCode: 'TECH-04',
+            ratioLabel: '16:9',
+            ratioClass: 'aspect-video',
+            fallbackKey: 'dropletProbe',
+            url: MEDIA_ASSETS.tech.dropletProbe,
+          },
+        ];
+      }
+
+      function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        const items = getGalleryItems().filter((i) => state.galleryFilter === 'all' || i.category === state.galleryFilter);
+
+        grid.innerHTML = items
+          .map(
+            (item) => `
+          <article class="tech-card rounded-sm p-3.5 flex flex-col justify-between space-y-3">
+            ${renderMediaFrame({
+              url: item.url,
+              fallbackKey: item.fallbackKey,
+              title: item.title,
+              caption: item.caption,
+              ratioClass: item.ratioClass,
+              ratioLabel: item.ratioLabel,
+              refCode: item.refCode,
+              zoomable: true,
+            })}
+            <div class="space-y-1 pt-1">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-slateInk">
+                <span>${item.refCode}</span>
+                <span class="px-1.5 py-0.5 bg-alabaster border border-hairline rounded-sm">${item.ratioLabel}</span>
+              </div>
+              <h3 class="font-heading text-sm font-bold text-obsidian">${item.title}</h3>
+              <p class="text-xs text-slateInk leading-relaxed">${item.caption}</p>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        bindLightboxTriggers(grid);
+      }
+
+      document.querySelectorAll('#galleryFilters .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#galleryFilters .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.galleryFilter = btn.dataset.gallery;
+          renderGallery();
+        });
+      });
+
+      /* ===================================================================
+         LIGHTBOX MODAL WITH KEYBOARD NAVIGATION (ESC, LEFT, RIGHT)
+         =================================================================== */
+      const lightboxModal = document.getElementById('lightboxModal');
+
+      function openLightbox(items, index) {
+        state.lightboxItems = items;
+        state.lightboxIndex = index;
+        updateLightboxView();
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      }
+
+      function updateLightboxView() {
+        const item = state.lightboxItems[state.lightboxIndex];
+        if (!item) return;
+        document.getElementById('lightboxRef').textContent = `${item.refCode || 'PLATE'} // ${state.lightboxIndex + 1} OF ${state.lightboxItems.length}`;
+        document.getElementById('lightboxTitle').textContent = item.title;
+        document.getElementById('lightboxCaption').textContent = item.caption;
+        document.getElementById('lightboxRatio').textContent = item.ratioLabel || 'ARCHIVE';
+
+        const stage = document.getElementById('lightboxStage');
+        const fallbackSVG = getFallbackPlateSVG(item.fallbackKey, item.title, item.refCode);
+        if (item.url) {
+          stage.innerHTML = `
+            <img src="${item.url}" alt="${item.title}" class="max-h-[65vh] max-w-full object-contain border border-hairline shadow-md bg-white" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="w-full max-w-xl aspect-video items-center justify-center border border-hairline bg-white" style="display:none;">${fallbackSVG}</div>
+          `;
+        } else {
+          stage.innerHTML = `<div class="w-full max-w-md max-h-[65vh] flex items-center justify-center border border-hairline bg-white shadow-sm">${fallbackSVG}</div>`;
+        }
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+
+      function bindLightboxTriggers(container) {
+        const frames = Array.from(container.querySelectorAll('.media-frame.is-zoomable'));
+        const items = frames.map((el) => ({
+          fallbackKey: el.dataset.lightboxKey,
+          url: el.dataset.lightboxUrl,
+          title: el.dataset.lightboxTitle,
+          caption: el.dataset.lightboxCaption,
+          ratioLabel: el.dataset.lightboxRatio,
+          refCode: el.dataset.lightboxRef,
+        }));
+        frames.forEach((el, idx) => {
+          el.addEventListener('click', () => openLightbox(items, idx));
+        });
+      }
+
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrev').addEventListener('click', () => {
+        if (!state.lightboxItems.length) return;
+        state.lightboxIndex = (state.lightboxIndex - 1 + state.lightboxItems.length) % state.lightboxItems.length;
+        updateLightboxView();
+      });
+      document.getElementById('lightboxNext').addEventListener('click', () => {
+        if (!state.lightboxItems.length) return;
+        state.lightboxIndex = (state.lightboxIndex + 1) % state.lightboxItems.length;
+        updateLightboxView();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+      });
+
+      /* ===================================================================
+         5. CORE CONCEPTS & TECHNOLOGY DOSSIERS (16:9 PLATES)
+         =================================================================== */
+      const conceptsData = [
+        {
+          id: 'sophon-tech',
+          title: 'Sophons',
+          category: 'physics',
+          categoryLabel: 'Physics & Tech',
+          spoiler: null,
+          mediaKey: 'sophonUnfold',
+          summary: 'Eleven-dimensional protons unfolded into 2D, etched with supercomputers, and refolded to lock down Earth physics.',
+          lore: 'To prevent humanity from surpassing Trisolaran technology during the 400-year fleet transit, Trisolaris unfolded protons from 11 dimensions into 2D sheets, etched AI circuitry onto them, and dispatched them to Earth at light speed.',
+          science: 'Inspired by string theory’s compactified extra dimensions and quantum entanglement. While real entanglement cannot transmit faster-than-light information, Sophons extrapolate surveillance to the subatomic scale.',
+          quote: '“If you want to destroy a civilization, you only need to kill its fundamental physics.”',
+        },
+        {
+          id: 'vr-headset',
+          title: 'The Three-Body VR Game',
+          category: 'physics',
+          categoryLabel: 'Physics & Tech',
+          spoiler: null,
+          mediaKey: 'vrHeadset',
+          summary: 'Ultra-advanced neural-link headset used by the ETO to recruit top scientists and simulate Trisolaris.',
+          lore: 'Inside the photorealistic simulation, players experience the rise and fall of Trisolaran civilizations across Stable and Chaotic Eras—forcing them to solve the unsolvable Three-Body Problem.',
+          science: 'Combines brain-computer interfaces (BCI) with full-sensory haptic feedback, bypassing the optic nerve to render indistinguishable virtual environments.',
+          quote: '“Welcome to the world of Three Body. Dehydrate!”',
+        },
+        {
+          id: 'nanofibers',
+          title: 'Nanofibers & Operation Guzheng',
+          category: 'physics',
+          categoryLabel: 'Physics & Tech',
+          spoiler: null,
+          mediaKey: 'nanofiberTrap',
+          summary: 'Ultra-thin "Flying Blade" molecular filaments capable of slicing steel hulls across the Panama Canal.',
+          lore: 'Developed by Wang Miao / Auggie Salazar, Flying Blade nanofibers are a tenth the thickness of a human hair yet stronger than steel—deployed to intercept the ETO vessel Judgment Day.',
+          science: 'Grounded in carbon nanotube (CNT) and graphene research, where covalent sp² carbon bonds yield theoretical tensile strengths exceeding 100 GPa.',
+          quote: '“Like a zither played by the hand of fate, invisible strings sliced through steel.”',
+        },
+        {
+          id: 'red-coast-tech',
+          title: 'Solar Radio Amplification',
+          category: 'physics',
+          categoryLabel: 'Physics & Tech',
+          spoiler: null,
+          mediaKey: 'redCoastDish',
+          summary: 'Exploiting the Sun’s convective zone as a stellar-scale radio mirror to broadcast across light-years.',
+          lore: 'Ye Wenjie discovered that aiming a high-frequency beam above a critical power threshold at the Sun amplifies the signal by eight orders of magnitude, elevating Earth to a Type II radio transmitter.',
+          science: 'A sci-fi extrapolation of gravitational lensing and solar plasma resonance—contrasting with real-world SETI directional arrays like FAST.',
+          quote: '“The Sun is not just a furnace; it is an amplifier waiting to be struck.”',
+        },
+        {
+          id: 'dark-forest',
+          title: 'The Dark Forest Theory',
+          category: 'sociology',
+          categoryLabel: 'Cosmic Sociology',
+          spoiler: 'BOOK 2',
+          mediaKey: 'sophonUnfold',
+          summary: 'The chilling resolution to the Fermi Paradox: the universe is a dark forest where every civilization is an armed hunter.',
+          lore: 'Derived by Luo Ji from Ye Wenjie’s two Axioms of Cosmic Sociology, Chains of Suspicion, and Technological Explosion: hiding is the only rational strategy, and exposing a rival’s coordinates invites instant annihilation.',
+          science: 'A game-theoretic hypothesis addressing the Fermi Paradox as an asymmetric, imperfect-information prisoner’s dilemma across light-year delays.',
+          quote: '“The universe is a dark forest. Every civilization is an armed hunter stalking through the trees.”',
+        },
+        {
+          id: 'droplet-tech',
+          title: 'Strong-Interaction Droplet',
+          category: 'physics',
+          categoryLabel: 'Physics & Tech',
+          spoiler: 'BOOK 2',
+          mediaKey: 'dropletProbe',
+          summary: 'A teardrop-shaped Trisolaran probe held together by the strong nuclear force, indestructible to human weapons.',
+          lore: 'Arriving ahead of the Trisolaran fleet in the Doomsday Battle, a single 3.5-meter mirror-smooth Droplet effortlessly pierces and destroys Earth’s entire combined space fleet.',
+          science: 'Speculates on macroscopic matter bound by the strong nuclear force rather than electromagnetic bonds—making it millions of times denser and stronger than any alloy.',
+          quote: '“If I destroy you, what business is it of yours?”',
+        },
+        {
+          id: 'wallfacer',
+          title: 'The Wallfacer Project',
+          category: 'strategy',
+          categoryLabel: 'Strategy',
+          spoiler: 'BOOK 2',
+          mediaKey: 'vrHeadset',
+          summary: 'Because Sophons monitor all human communication, four strategists plan solely inside their own minds.',
+          lore: 'Trisolarans communicate transparently via direct thought-radiation and struggle to comprehend deception. Four Wallfacers are granted vast resources without ever explaining their true intent.',
+          science: 'Explores cognitive security, information asymmetry, and strategic deterrence under ubiquitous real-time surveillance.',
+          quote: '“It is part of the plan.”',
+        },
+        {
+          id: 'dual-vector-foil',
+          title: 'Dual-Vector Foil',
+          category: 'physics',
+          categoryLabel: 'Physics & Tech',
+          spoiler: 'BOOK 3',
+          mediaKey: 'dropletProbe',
+          summary: 'A terrifying dimensional weapon—a tiny slip of white paper that collapses 3D space irreversibly into 2D.',
+          lore: 'Deployed by cosmic cleaners like Singer, a Dual-Vector Foil causes 3D space to fall into 2D at light speed, flattening entire star systems into an eternal painting.',
+          science: 'A speculative visualization of vacuum decay and dimensional phase transitions propagating outward at the speed of light.',
+          quote: '“Weakness and ignorance are not barriers to survival, but arrogance is.”',
+        },
+      ];
+
+      function renderConcepts() {
+        const grid = document.getElementById('conceptsGrid');
+        const filtered = conceptsData.filter((c) => state.conceptFilter === 'all' || c.category === state.conceptFilter);
+
+        grid.innerHTML = filtered
+          .map((c) => {
+            const locked = isSpoilerLocked(c.id, c.spoiler);
+            const imgUrl = MEDIA_ASSETS.tech[c.mediaKey] || '';
+            return `
+            <article class="tech-card rounded-sm flex flex-col justify-between overflow-hidden ${locked ? 'spoiler-locked' : ''}">
+              <div class="spoiler-content p-4 flex-1 flex flex-col justify-between space-y-3.5">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slateInk">${c.categoryLabel}</span>
+                    ${c.spoiler ? `<span class="font-mono text-[9px] px-1.5 py-0.5 bg-crimson/10 text-crimson rounded-sm">${c.spoiler}</span>` : `<span class="font-mono text-[9px] px-1.5 py-0.5 bg-alabaster text-slateInk border border-hairline rounded-sm">BOOK 1</span>`}
+                  </div>
+                  ${renderMediaFrame({
+                    url: imgUrl,
+                    fallbackKey: c.mediaKey,
+                    title: c.title,
+                    caption: c.summary,
+                    ratioClass: 'aspect-video',
+                    ratioLabel: '16:9',
+                    refCode: c.categoryLabel,
+                    zoomable: false,
+                  })}
+                  <h3 class="font-heading text-base font-bold text-obsidian">${c.title}</h3>
+                  <p class="text-xs text-slateInk leading-relaxed">${c.summary}</p>
+                </div>
+                <button data-open-concept="${c.id}" class="w-full py-2 border border-hairline hover:border-obsidian bg-white font-mono text-[10px] uppercase tracking-widest text-obsidian rounded-sm transition-colors cursor-pointer">
+                  OPEN DOSSIER →
+                </button>
+              </div>
+
+              <div class="spoiler-overlay absolute inset-0 bg-alabaster/85 backdrop-blur-xs flex-col items-center justify-center p-5 text-center space-y-3">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-crimson font-semibold">// ${c.spoiler} SPOILER SHIELDED</span>
+                <p class="font-heading text-sm font-bold text-obsidian">${c.title}</p>
+                <button data-reveal-id="${c.id}" class="px-3 py-1.5 bg-obsidian text-white font-mono text-[10px] uppercase tracking-wider rounded-sm hover:bg-obsidian/85 cursor-pointer">
+                  CLICK TO REVEAL
+                </button>
+              </div>
+            </article>
+          `;
+          })
+          .join('');
+
+        grid.querySelectorAll('[data-open-concept]').forEach((btn) => {
+          btn.addEventListener('click', () => openConceptModal(btn.dataset.openConcept));
+        });
+        grid.querySelectorAll('[data-reveal-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.revealedIds.add(btn.dataset.revealId);
+            renderConcepts();
+          });
+        });
+      }
+
+      document.querySelectorAll('#conceptFilters .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#conceptFilters .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.conceptFilter = btn.dataset.filter;
+          renderConcepts();
+        });
+      });
+
+      const conceptModal = document.getElementById('conceptModal');
+      function openConceptModal(id) {
+        const c = conceptsData.find((item) => item.id === id);
+        if (!c) return;
+        document.getElementById('modalCategory').textContent = `DOSSIER // ${c.categoryLabel.toUpperCase()}`;
+        document.getElementById('modalBody').innerHTML = `
+          <div class="space-y-3">
+            <h3 class="font-display text-xl sm:text-2xl tracking-wider uppercase text-obsidian">${c.title}</h3>
+            ${renderMediaFrame({
+              url: MEDIA_ASSETS.tech[c.mediaKey] || '',
+              fallbackKey: c.mediaKey,
+              title: c.title,
+              caption: c.summary,
+              ratioClass: 'aspect-video',
+              ratioLabel: '16:9',
+              refCode: c.categoryLabel,
+              zoomable: false,
+            })}
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-mono text-[11px] uppercase tracking-widest text-obsidian font-semibold">01 // IN-UNIVERSE LORE</h4>
+            <p class="text-sm text-slateInk leading-relaxed">${c.lore}</p>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-mono text-[11px] uppercase tracking-widest text-sciBlue font-semibold">02 // REAL-WORLD SCIENCE CONTEXT</h4>
+            <p class="text-sm text-slateInk leading-relaxed">${c.science}</p>
+          </div>
+          <blockquote class="p-4 bg-alabaster border-l-2 border-crimson font-mono text-xs text-obsidian italic leading-relaxed">${c.quote}</blockquote>
+        `;
+        conceptModal.classList.remove('hidden');
+      }
+      ['closeModalBtn', 'conceptModalBackdrop'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => conceptModal.classList.add('hidden'));
+      });
+
+      /* ===================================================================
+         6. INTERACTIVE CHRONOLOGY (7 ERAS)
+         =================================================================== */
+      const erasData = [
+        {
+          id: 'era-common',
+          name: 'Common Era',
+          years: 'Up to 200X CE',
+          spoiler: null,
+          techState: 'Pre-Contact Industrial & Information Age',
+          summary: 'Humanity lives unaware of extraterrestrial civilizations. In 1971, Ye Wenjie uses the Sun as a radio amplifier at Red Coast Base, making first contact with Trisolaris in 1979.',
+          events: [
+            '1971: Ye Wenjie transmits humanity’s first high-power message via solar amplification.',
+            '1979: Listener 1379 warns Earth ("DO NOT ANSWER"); Ye Wenjie replies anyway.',
+            '200X: Sophons arrive on Earth; particle physics stalls; Operation Guzheng destroys Judgment Day.',
+          ],
+        },
+        {
+          id: 'era-crisis',
+          name: 'Crisis Era',
+          years: 'Year 1 – Year 208',
+          spoiler: null,
+          techState: 'Controlled Fusion, Hibernation, Space Fleets',
+          summary: 'Humanity learns the Trisolaran fleet will arrive in 400 years. The UN establishes the Planetary Defense Council (PDC) and the Wallfacer Project, culminating in the Doomsday Battle.',
+          events: [
+            'Year 3: The Wallfacer Project is formally launched by the United Nations.',
+            'Year 205: The Droplet probe annihilates Earth’s combined space fleet in minutes.',
+            'Year 208: Luo Ji establishes Dark Forest Deterrence, forcing Trisolaris into a truce.',
+          ],
+        },
+        {
+          id: 'era-deterrence',
+          name: 'Deterrence Era',
+          years: '62 Years',
+          spoiler: 'BOOK 3',
+          techState: 'Gravitational Wave Transmitters',
+          summary: 'An uneasy golden age of peace maintained by the Swordholder, who holds the trigger to broadcast Trisolaris’s coordinates to the Dark Forest.',
+          events: [
+            'Luo Ji serves as the first Swordholder for over half a century.',
+            'Trisolaris shares selective scientific knowledge while softening human vigilance.',
+            'Year 62: Cheng Xin is elected as the second Swordholder.',
+          ],
+        },
+        {
+          id: 'era-post-deterrence',
+          name: 'Post-Deterrence Era',
+          years: '2 Years',
+          spoiler: 'BOOK 3',
+          techState: 'Trisolaran Occupation',
+          summary: 'Within minutes of Cheng Xin taking the Swordholder post, Trisolaris destroys Earth’s gravitational-wave transmitters, forcing humanity into Australia.',
+          events: [
+            'Trisolaran Droplets destroy Earth’s deterrence arrays.',
+            'Humanity is ordered to relocate to the Australian Reservation.',
+            'Starship Gravity broadcasts Trisolaris’s coordinates from deep space.',
+          ],
+        },
+        {
+          id: 'era-broadcast',
+          name: 'Broadcast Era',
+          years: '7 Years',
+          spoiler: 'BOOK 3',
+          techState: 'Deep-Space Observation & Cryptography',
+          summary: 'With Trisolaris’s location exposed, a photoid strike destroys one of its suns. Knowing Earth is also compromised, humanity races to decode Yun Tianming’s fairy tales.',
+          events: [
+            'Trisolaris is destroyed by an unknown Dark Forest strike.',
+            'Yun Tianming meets Cheng Xin and delivers three coded fairy tales.',
+            'Humanity chooses the Bunker Project over Curvature Propulsion.',
+          ],
+        },
+        {
+          id: 'era-bunker',
+          name: 'Bunker Era',
+          years: '67 Years',
+          spoiler: 'BOOK 3',
+          techState: 'Space Cities, Experimental Lightspeed Ships',
+          summary: 'Humanity constructs massive orbital cities behind Jupiter and Saturn to shield against an expected photoid strike—only to face a far more devastating dimensional weapon.',
+          events: [
+            'Thomas Wade secretly develops curvature propulsion against UN bans.',
+            'Year 67: A Dual-Vector Foil arrives in the Solar System.',
+            'The Solar System collapses into two dimensions; only Halo escapes at lightspeed.',
+          ],
+        },
+        {
+          id: 'era-galaxy',
+          name: 'Galaxy Era',
+          years: 'Year 409 – End of Time',
+          spoiler: 'BOOK 3',
+          techState: 'Interstellar Colonization, Pocket Universes',
+          summary: 'Descendants of starships Blue Space and Gravity establish galactic human civilizations, surviving across billions of years toward the universe’s eventual Great Crunch.',
+          events: [
+            'Galactic humans colonize worlds far beyond the Solar System.',
+            'Cheng Xin and Guan Yifan enter Pocket Universe 647.',
+            'The Returners broadcast a cosmic call to return mass to the main universe.',
+          ],
+        },
+      ];
+
+      function renderTimeline() {
+        const listEl = document.getElementById('eraList');
+        listEl.innerHTML = erasData
+          .map((era, idx) => {
+            const active = idx === state.selectedEraIndex;
+            const locked = isSpoilerLocked(era.id, era.spoiler);
+            return `
+            <button data-era-idx="${idx}" class="shrink-0 lg:shrink text-left px-4 py-3 border rounded-sm transition-colors cursor-pointer ${
+              active ? 'bg-obsidian text-white border-obsidian' : 'bg-white text-obsidian border-hairline hover:border-obsidian'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-widest ${active ? 'text-white/70' : 'text-slateInk'}">0${idx + 1} // ${era.years}</span>
+                ${locked ? `<span class="font-mono text-[9px] px-1.5 py-0.5 bg-crimson/20 text-crimson rounded-sm">LOCKED</span>` : ''}
+              </div>
+              <div class="font-heading text-sm font-bold mt-0.5">${era.name}</div>
+            </button>
+          `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-era-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedEraIndex = parseInt(btn.dataset.eraIdx, 10);
+            renderTimeline();
+          });
+        });
+
+        const era = erasData[state.selectedEraIndex];
+        const locked = isSpoilerLocked(era.id, era.spoiler);
+        const card = document.getElementById('eraDetailCard');
+
+        if (locked) {
+          card.innerHTML = `
+            <div class="flex-1 flex flex-col items-center justify-center text-center space-y-4 py-10">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-crimson font-semibold">// ${era.spoiler} CHRONOLOGY SHIELDED</span>
+              <h3 class="font-display text-xl uppercase tracking-widest text-obsidian">${era.name}</h3>
+              <p class="text-sm text-slateInk max-w-md">This historical era contains major plot developments beyond Book 1 / Season 1.</p>
+              <button id="revealEraBtn" class="px-4 py-2 bg-obsidian text-white font-mono text-xs uppercase tracking-widest rounded-sm hover:bg-obsidian/85 cursor-pointer">REVEAL THIS ERA</button>
+            </div>
+          `;
+          document.getElementById('revealEraBtn').addEventListener('click', () => {
+            state.revealedIds.add(era.id);
+            renderTimeline();
+          });
+        } else {
+          card.innerHTML = `
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-sciBlue font-semibold">${era.years}</span>
+                  <h3 class="font-display text-xl sm:text-2xl tracking-wider uppercase text-obsidian mt-1">${era.name}</h3>
+                </div>
+                <span class="font-mono text-[10px] uppercase px-2.5 py-1 bg-alabaster border border-hairline rounded-sm text-slateInk">TECH: ${era.techState}</span>
+              </div>
+              <p class="text-sm sm:text-base text-slateInk leading-relaxed">${era.summary}</p>
+              <div class="space-y-2 pt-2">
+                <div class="font-mono text-[10px] uppercase tracking-widest text-obsidian font-semibold">KEY HISTORICAL MILESTONES</div>
+                <ul class="space-y-2">
+                  ${era.events.map((ev) => `<li class="flex items-start gap-2.5 text-sm text-obsidian"><span class="font-mono text-crimson font-bold mt-0.5">›</span><span>${ev}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      /* ===================================================================
+         7. CHARACTER DOSSIERS (3:4 PORTRAIT FRAMES + FILE CODES)
+         =================================================================== */
+      const factionsData = [
+        {
+          id: 'ye-wenjie',
+          portraitKey: 'yeWenjie',
+          fileCode: 'FILE // ETO-001',
+          name: 'Ye Wenjie',
+          role: 'Astrophysicist & ETO Commander',
+          faction: 'eto',
+          badge: 'ETO // FOUNDER',
+          badgeColor: 'text-crimson bg-crimson/10',
+          spoiler: null,
+          bio: 'Disillusioned by humanity’s cruelty during the Cultural Revolution, she discovered solar radio amplification at Red Coast Base and invited Trisolaris to Earth.',
+        },
+        {
+          id: 'wang-miao',
+          portraitKey: 'wangMiao',
+          fileCode: 'FILE // PDC-014',
+          name: 'Wang Miao / Auggie Salazar',
+          role: 'Nanomaterials Pioneer',
+          faction: 'pdc',
+          badge: 'EARTH DEFENSE',
+          badgeColor: 'text-sciBlue bg-sciBlue/10',
+          spoiler: null,
+          bio: 'Creator of Flying Blade nanofibers. Targeted by the Sophon retinal countdown, infiltrated the Three-Body VR game, and enabled Operation Guzheng.',
+        },
+        {
+          id: 'shi-qiang',
+          portraitKey: 'shiQiang',
+          fileCode: 'FILE // PDC-007',
+          name: 'Shi Qiang (Da Shi)',
+          role: 'Lead Investigator',
+          faction: 'pdc',
+          badge: 'PDC // INTEL',
+          badgeColor: 'text-sciBlue bg-sciBlue/10',
+          spoiler: null,
+          bio: 'Pragmatic, street-smart detective who sees through scientific panic. Architect of Operation Guzheng and protector of both Wang Miao and Luo Ji.',
+        },
+        {
+          id: 'luo-ji',
+          portraitKey: 'luoJi',
+          fileCode: 'FILE // WF-004',
+          name: 'Luo Ji',
+          role: 'Wallfacer & First Swordholder',
+          faction: 'wallfacer',
+          badge: 'WALLFACER // SWORDHOLDER',
+          badgeColor: 'text-amberSolar bg-amberSolar/10',
+          spoiler: 'BOOK 2',
+          bio: 'Initially an apathetic sociologist, he deduced the Dark Forest Law from Ye Wenjie’s axioms and single-handedly held Trisolaris at bay for 62 years.',
+        },
+        {
+          id: 'thomas-wade',
+          portraitKey: 'thomasWade',
+          fileCode: 'FILE // PIA-001',
+          name: 'Thomas Wade',
+          role: 'PIA Director & Curvature Pioneer',
+          faction: 'pdc',
+          badge: 'EARTH DEFENSE // PIA',
+          badgeColor: 'text-sciBlue bg-sciBlue/10',
+          spoiler: 'BOOK 3',
+          bio: 'Ruthless, hyper-rational strategist who lives by a single maxim: "Advance! Advance! Stop at nothing to advance!"',
+        },
+        {
+          id: 'cheng-xin',
+          portraitKey: 'chengXin',
+          fileCode: 'FILE // SH-002',
+          name: 'Cheng Xin',
+          role: 'Second Swordholder',
+          faction: 'wallfacer',
+          badge: 'SWORDHOLDER',
+          badgeColor: 'text-amberSolar bg-amberSolar/10',
+          spoiler: 'BOOK 3',
+          bio: 'Aerospace engineer chosen to represent humanity’s compassion and conscience—forced to make impossible choices at the pivotal crossroads of human survival.',
+        },
+      ];
+
+      function renderFactions() {
+        const grid = document.getElementById('factionsGrid');
+        const filtered = factionsData.filter((f) => state.factionFilter === 'all' || f.faction === state.factionFilter);
+
+        grid.innerHTML = filtered
+          .map((f) => {
+            const locked = isSpoilerLocked(f.id, f.spoiler);
+            const portraitUrl = MEDIA_ASSETS.portraits[f.portraitKey] || '';
+            return `
+            <article class="tech-card rounded-sm overflow-hidden flex flex-col justify-between ${locked ? 'spoiler-locked' : ''}">
+              <div class="spoiler-content p-4 space-y-4 flex-1 flex flex-col">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-slateInk">
+                  <span>${f.fileCode}</span>
+                  <span class="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-sm font-semibold ${f.badgeColor}">${f.badge}</span>
+                </div>
+                ${renderMediaFrame({
+                  url: portraitUrl,
+                  fallbackKey: f.portraitKey,
+                  title: f.name,
+                  caption: `${f.role} — ${f.bio}`,
+                  ratioClass: 'aspect-[3/4]',
+                  ratioLabel: '3:4 PORTRAIT',
+                  refCode: f.fileCode,
+                  zoomable: true,
+                })}
+                <div class="space-y-1.5 flex-1">
+                  <h3 class="font-heading text-base font-bold text-obsidian">${f.name}</h3>
+                  <p class="font-mono text-[11px] text-slateInk">${f.role}</p>
+                  <p class="text-xs text-slateInk leading-relaxed pt-2 border-t border-hairline">${f.bio}</p>
+                </div>
+              </div>
+
+              <div class="spoiler-overlay absolute inset-0 bg-alabaster/85 backdrop-blur-xs flex-col items-center justify-center p-5 text-center space-y-2.5">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-crimson font-semibold">// ${f.spoiler} PERSONNEL FILE</span>
+                <p class="font-heading text-sm font-bold text-obsidian">${f.name}</p>
+                <button data-reveal-char="${f.id}" class="px-3 py-1.5 bg-obsidian text-white font-mono text-[10px] uppercase tracking-wider rounded-sm hover:bg-obsidian/85 cursor-pointer">
+                  REVEAL DOSSIER
+                </button>
+              </div>
+            </article>
+          `;
+          })
+          .join('');
+
+        bindLightboxTriggers(grid);
+        grid.querySelectorAll('[data-reveal-char]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.revealedIds.add(btn.dataset.revealChar);
+            renderFactions();
+          });
+        });
+      }
+
+      document.querySelectorAll('#factionFilters .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#factionFilters .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.factionFilter = btn.dataset.faction;
+          renderFactions();
+        });
+      });
+
+      /* ===================================================================
+         8. RED COAST BASE TRANSMISSION CONSOLE
+         =================================================================== */
+      const freqSlider = document.getElementById('freqSlider');
+      const freqDisplay = document.getElementById('freqDisplay');
+      const solarGainToggle = document.getElementById('solarGainToggle');
+      const solarGainKnob = document.getElementById('solarGainKnob');
+      const powerOutputLabel = document.getElementById('powerOutputLabel');
+      const rcLog = document.getElementById('rcLog');
+      const rcStatusBadge = document.getElementById('rcStatusBadge');
+      const fatefulChoicePanel = document.getElementById('fatefulChoicePanel');
+      const rcMessageInput = document.getElementById('rcMessageInput');
+
+      let solarGainOn = true;
+      let signalTransmitting = false;
+      let signalPhase = 0;
+
+      freqSlider.addEventListener('input', (e) => {
+        freqDisplay.textContent = `${Number(e.target.value).toLocaleString()} MHz`;
+      });
+
+      solarGainToggle.addEventListener('click', () => {
+        solarGainOn = !solarGainOn;
+        solarGainToggle.setAttribute('aria-checked', String(solarGainOn));
+        if (solarGainOn) {
+          solarGainToggle.classList.replace('bg-hairline', 'bg-amberSolar');
+          solarGainKnob.classList.replace('translate-x-1', 'translate-x-7');
+          powerOutputLabel.textContent = 'OUTPUT: 25 MW (SOLAR GAIN: 10⁸x)';
+        } else {
+          solarGainToggle.classList.replace('bg-amberSolar', 'bg-hairline');
+          solarGainKnob.classList.replace('translate-x-7', 'translate-x-1');
+          powerOutputLabel.textContent = 'OUTPUT: 25 MW (DIRECT BEAM ONLY)';
+        }
+      });
+
+      document.querySelectorAll('.rc-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          rcMessageInput.value = btn.dataset.msg;
+        });
+      });
+
+      function appendLog(text, colorClass = 'text-obsidian') {
+        const div = document.createElement('div');
+        div.className = colorClass;
+        div.textContent = `[${new Date().toTimeString().split(' ')[0]}] ${text}`;
+        rcLog.appendChild(div);
+        rcLog.scrollTop = rcLog.scrollHeight;
+      }
+
+      document.getElementById('transmitBtn').addEventListener('click', () => {
+        if (signalTransmitting) return;
+        const freq = Number(freqSlider.value);
+        const msg = rcMessageInput.value.trim() || 'Empty carrier pulse.';
+        signalTransmitting = true;
+        fatefulChoicePanel.classList.add('hidden');
+        rcStatusBadge.textContent = 'TRANSMITTING...';
+        rcStatusBadge.className = 'text-crimson font-semibold animate-pulse';
+
+        appendLog(`Carrier locked at ${freq.toLocaleString()} MHz. Solar Amplification: ${solarGainOn ? 'ENABLED' : 'OFF'}.`, 'text-slateInk');
+        appendLog(`OUTGOING: "${msg.slice(0, 90)}${msg.length > 90 ? '...' : ''}"`, 'text-sciBlue font-medium');
+
+        setTimeout(() => {
+          signalTransmitting = false;
+          if (!solarGainOn) {
+            rcStatusBadge.textContent = 'SIGNAL DISSIPATED';
+            rcStatusBadge.className = 'text-slateInk font-semibold';
+            appendLog('Without Solar Amplification Gain, signal decayed into cosmic background noise. Enable Solar Gain and retry.', 'text-amberSolar');
+            return;
+          }
+          rcStatusBadge.textContent = 'INCOMING SIGNAL!';
+          rcStatusBadge.className = 'text-crimson font-semibold';
+          appendLog('8 YEARS LATER — ANOMALOUS REPLY DETECTED FROM ALPHA CENTAURI (4.22 LY)!', 'text-crimson font-bold');
+          appendLog('DECODED HEADER: "DO NOT ANSWER! DO NOT ANSWER! DO NOT ANSWER!"', 'text-crimson font-bold');
+          fatefulChoicePanel.classList.remove('hidden');
+        }, 1600);
+      });
+
+      document.getElementById('standDownBtn').addEventListener('click', () => {
+        fatefulChoicePanel.classList.add('hidden');
+        rcStatusBadge.textContent = 'RADIO SILENCE';
+        rcStatusBadge.className = 'text-sciBlue font-semibold';
+        appendLog('OPERATOR ACTION: Transmission terminated. Earth remains hidden in the Dark Forest.', 'text-sciBlue font-semibold');
+      });
+
+      document.getElementById('broadcastCoordsBtn').addEventListener('click', () => {
+        fatefulChoicePanel.classList.add('hidden');
+        rcStatusBadge.textContent = 'COORDINATES EXPOSED';
+        rcStatusBadge.className = 'text-crimson font-semibold';
+        appendLog('OPERATOR ACTION: Reply transmitted via Solar Mirror. Earth’s exact coordinates have been locked by Trisolaris.', 'text-crimson font-bold');
+        appendLog('CONSEQUENCE: The Trisolaran First Fleet has departed. Estimated arrival: 400 years.', 'text-obsidian font-semibold');
+      });
+
+      const sigCanvas = document.getElementById('signalCanvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      function drawSignalWave() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = sigCanvas.parentElement.clientWidth;
+        const h = sigCanvas.parentElement.clientHeight;
+        if (sigCanvas.width !== w * dpr || sigCanvas.height !== h * dpr) {
+          sigCanvas.width = w * dpr;
+          sigCanvas.height = h * dpr;
+          sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        sigCtx.clearRect(0, 0, w, h);
+        sigCtx.strokeStyle = '#E2E2DC';
+        sigCtx.lineWidth = 1;
+        sigCtx.beginPath();
+        sigCtx.moveTo(0, h / 2);
+        sigCtx.lineTo(w, h / 2);
+        sigCtx.stroke();
+
+        const freqFactor = (Number(freqSlider.value) / 12000) * 0.06;
+        const amp = signalTransmitting ? h * 0.36 : solarGainOn ? h * 0.18 : h * 0.08;
+        sigCtx.strokeStyle = signalTransmitting ? '#D91E2A' : solarGainOn ? '#D97706' : '#1D4ED8';
+        sigCtx.lineWidth = 1.6;
+        sigCtx.beginPath();
+        for (let x = 0; x < w; x++) {
+          const env = Math.sin((x / w) * Math.PI);
+          const noise = signalTransmitting ? (Math.random() - 0.5) * 6 : 0;
+          const y = h / 2 + Math.sin(x * freqFactor + signalPhase) * amp * env + noise;
+          if (x === 0) sigCtx.moveTo(x, y);
+          else sigCtx.lineTo(x, y);
+        }
+        sigCtx.stroke();
+        signalPhase += signalTransmitting ? 0.35 : 0.08;
+        requestAnimationFrame(drawSignalWave);
+      }
+
+      /* ===================================================================
+         9. BUILT-IN 'ASSET MANIFEST' UTILITY MODAL
+         =================================================================== */
+      const manifestModal = document.getElementById('manifestModal');
+      const manifestFields = document.getElementById('manifestFields');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      function openManifestModal() {
+        copyFeedback.textContent = '';
+        const groups = [
+          { label: 'Official Key Art Posters (2:3)', groupKey: 'posters' },
+          { label: 'Tech & Prop Stills (16:9)', groupKey: 'tech' },
+          { label: 'Character Portraits (3:4)', groupKey: 'portraits' },
+        ];
+
+        manifestFields.innerHTML = groups
+          .map(
+            (g) => `
+          <div class="space-y-2.5">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-obsidian font-semibold border-b border-hairline pb-1">${g.label}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${Object.entries(MEDIA_ASSETS[g.groupKey])
+                .map(
+                  ([key, val]) => `
+                <label class="block space-y-1">
+                  <span class="font-mono text-[10px] text-slateInk">${g.groupKey}.${key}</span>
+                  <input
+                    type="text"
+                    data-group="${g.groupKey}"
+                    data-key="${key}"
+                    value="${val.replace(/"/g, '&quot;')}"
+                    placeholder="https://... or ./assets/${key}.jpg"
+                    class="w-full px-2.5 py-1.5 bg-alabaster border border-hairline rounded-sm font-mono text-[11px] text-obsidian focus:outline-none focus:border-obsidian"
+                  />
+                </label>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        manifestModal.classList.remove('hidden');
+        manifestModal.classList.add('flex');
+      }
+
+      function applyManifestChanges() {
+        manifestFields.querySelectorAll('input[data-group]').forEach((input) => {
+          MEDIA_ASSETS[input.dataset.group][input.dataset.key] = input.value.trim();
+        });
+        renderAllDynamicSections();
+        copyFeedback.textContent = 'LIVE PREVIEW UPDATED ACROSS ALL SECTIONS.';
+      }
+
+      document.getElementById('openManifestBtn').addEventListener('click', openManifestModal);
+      ['closeManifestBtn', 'manifestBackdrop'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          manifestModal.classList.add('hidden');
+          manifestModal.classList.remove('flex');
+        });
+      });
+      document.getElementById('applyManifestBtn').addEventListener('click', applyManifestChanges);
+      document.getElementById('copyManifestBtn').addEventListener('click', () => {
+        applyManifestChanges();
+        const jsonText = `const MEDIA_ASSETS = ${JSON.stringify(MEDIA_ASSETS, null, 2)};`;
+        const ta = document.createElement('textarea');
+        ta.value = jsonText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copyFeedback.textContent = 'COPIED MEDIA_ASSETS JSON TO CLIPBOARD!';
+        } catch (err) {
+          copyFeedback.textContent = 'COPY FAILED — PLEASE COPY MANUALLY.';
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* ===================================================================
+         INITIALIZATION
+         =================================================================== */
+      function renderAllDynamicSections() {
+        renderHeroPoster();
+        renderGallery();
+        renderConcepts();
+        renderTimeline();
+        renderFactions();
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        loadPreset('chaotic');
+        animateSim();
+        drawSignalWave();
+        renderAllDynamicSections();
+      };
+    })();
+  </script>
+</body>
+</html>
